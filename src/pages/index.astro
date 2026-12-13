@@ -8,6 +8,7 @@ import ContributionGraph from "../components/ContributionGraph.astro";
 const posts = (await getCollection("writing")).sort((a, b) =>
   b.data.date.localeCompare(a.data.date),
 );
+const latest = posts.slice(0, 4);
 ---
 
 <BaseLayout title="Abhijit Swain">
@@ -79,7 +80,7 @@ const posts = (await getCollection("writing")).sort((a, b) =>
     <section id="writing" aria-labelledby="writing-label">
       <h2 class="section-label" id="writing-label">Writing <span class="count">{posts.length}</span></h2>
       <ul class="rows">
-        {posts.map(({ id, data }) => (
+        {latest.map(({ id, data }) => (
           <li>
             <a class="row" href={`/blog/${id}/`}>
               <span class="t">{data.title}</span>
@@ -87,6 +88,11 @@ const posts = (await getCollection("writing")).sort((a, b) =>
             </a>
           </li>
         ))}
+        <li>
+          <a class="row more" href="/blog/">
+            <span class="t">Show more <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
       </ul>
     </section>
 
@@ -177,6 +183,15 @@ const posts = (await getCollection("writing")).sort((a, b) =>
     #writing time {
       flex: none;
       white-space: nowrap;
+    }
+    #writing .more .t {
+      font-size: 13.5px;
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #writing .more .arrow {
+      color: var(--accent-text);
     }
     @media (max-width: 639px) {
       #writing .row {
