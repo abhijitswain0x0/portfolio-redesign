@@ -102,9 +102,16 @@ const { date, title, sources } = post.data;
     margin-top: 0.35em;
   }
 
-  .prose :global(h2) {
+  .prose :global(h2),
+  .prose :global(h3) {
     margin: 1.4em 0 0.45em;
     font: 400 20px/1.25 var(--heading);
+    text-decoration: underline var(--faint) 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .prose :global(h3) {
+    font-size: 17px;
   }
 
   .prose :global(a) {
