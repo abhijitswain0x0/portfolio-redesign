@@ -5,7 +5,7 @@ sources:
   - url: https://www.reddit.com/r/learnpython/comments/1t37obf/how_do_i_learn_python_as_a_highschooler_from/ok6976p/
     date: '2026-05-06'
 ---
-If I were giving someone advice on learning a programming language from scratch, I'd tell them to pick a set number of tutorials and stop there. Use them to get the [syntax](https://en.wikipedia.org/wiki/Syntax_(programming_languages)) down and understand things like [loops](https://en.wikipedia.org/wiki/Control_flow#Loops), [data structures](https://en.wikipedia.org/wiki/Data_structure) etc. If you want to make something specific like building desktop apps or [CRON jobs](https://en.wikipedia.org/wiki/Cron), you can just read a blog for watch a 5 minute tutorial and implant it yourself. But you don't need another whole course every time you hit something you don't know, instead it will be better if you learn to read [docs](https://en.wikipedia.org/wiki/Software_documentation). 
+If I were giving someone advice on learning a programming language from scratch, I'd tell them to pick a set number of tutorials and stop there. Use them to get the [syntax](https://en.wikipedia.org/wiki/Syntax_(programming_languages)) down and understand things like [loops](https://en.wikipedia.org/wiki/Control_flow#Loops), [data structures](https://en.wikipedia.org/wiki/Data_structure) etc. If you want to make something specific like building desktop apps or [CRON jobs](https://en.wikipedia.org/wiki/Cron), you can just read a blog for watch a 5 minute tutorial and implement it yourself. But you don't need another whole course every time you hit something you don't know, instead it will be better if you learn to read [docs](https://en.wikipedia.org/wiki/Software_documentation). 
 
 ## Pick three projects
 
