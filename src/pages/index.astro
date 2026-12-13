@@ -1,7 +1,13 @@
 ---
+import { getCollection } from "astro:content";
+import { formatPostDate } from "../lib/writing";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import ContributionGraph from "../components/ContributionGraph.astro";
+
+const posts = (await getCollection("writing")).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date),
+);
 ---
 
 <BaseLayout title="Abhijit Swain">
@@ -69,6 +75,20 @@ import ContributionGraph from "../components/ContributionGraph.astro";
     </section>
 
     <ContributionGraph />
+
+    <section id="writing" aria-labelledby="writing-label">
+      <h2 class="section-label" id="writing-label">Writing <span class="count">{posts.length}</span></h2>
+      <ul class="rows">
+        {posts.map(({ id, data }) => (
+          <li>
+            <a class="row" href={`/blog/${id}/`}>
+              <span class="t">{data.title}</span>
+              <time class="d" datetime={data.date}>{formatPostDate(data.date)}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <section id="contact">
       <h2 class="section-label">Contacts <span class="count">2</span></h2>
@@ -150,6 +170,19 @@ import ContributionGraph from "../components/ContributionGraph.astro";
     });
   </script>
   <style>
+    #writing .t {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    #writing time {
+      flex: none;
+      white-space: nowrap;
+    }
+    @media (max-width: 639px) {
+      #writing .row {
+        padding-block: 10px;
+      }
+    }
     .org-link,
     .location-link {
       color: var(--accent-text);
