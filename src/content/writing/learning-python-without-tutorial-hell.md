@@ -1,5 +1,5 @@
 ---
-title: Learning Python without tutorial hell
+title: How to learn a programming language from scratch
 date: '2026-05-06'
 sources:
   - url: https://www.reddit.com/r/learnpython/comments/1t37obf/how_do_i_learn_python_as_a_highschooler_from/ok6976p/
