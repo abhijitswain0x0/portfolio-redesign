@@ -1,14 +1,7 @@
 ---
-import { getCollection } from "astro:content";
-import { formatPostDate } from "../lib/writing";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import ContributionGraph from "../components/ContributionGraph.astro";
-
-const posts = (await getCollection("writing")).sort((a, b) =>
-  b.data.date.localeCompare(a.data.date),
-);
-const latest = posts.slice(0, 4);
 ---
 
 <BaseLayout title="Abhijit Swain">
@@ -76,25 +69,6 @@ const latest = posts.slice(0, 4);
     </section>
 
     <ContributionGraph />
-
-    <section id="writing" aria-labelledby="writing-label">
-      <h2 class="section-label" id="writing-label">Writing <span class="count">{posts.length}</span></h2>
-      <ul class="rows">
-        {latest.map(({ id, data }) => (
-          <li>
-            <a class="row" href={`/blog/${id}/`}>
-              <span class="t">{data.title}</span>
-              <time class="d" datetime={data.date}>{formatPostDate(data.date)}</time>
-            </a>
-          </li>
-        ))}
-        <li>
-          <a class="row more" href="/blog/">
-            <span class="t">Show more <span class="arrow" aria-hidden="true">→</span></span>
-          </a>
-        </li>
-      </ul>
-    </section>
 
     <section id="contact">
       <h2 class="section-label">Contacts <span class="count">2</span></h2>
@@ -176,28 +150,6 @@ const latest = posts.slice(0, 4);
     });
   </script>
   <style>
-    #writing .t {
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-    #writing time {
-      flex: none;
-      white-space: nowrap;
-    }
-    #writing .more .t {
-      font-size: 13.5px;
-      font-weight: 400;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    #writing .more .arrow {
-      color: var(--accent-text);
-    }
-    @media (max-width: 639px) {
-      #writing .row {
-        padding-block: 10px;
-      }
-    }
     .org-link,
     .location-link {
       color: var(--accent-text);
