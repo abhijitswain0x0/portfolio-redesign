@@ -14,7 +14,7 @@ const writing = defineCollection({
     schema: z.object({
           title: z.string(),
           date: isoDate,
-          sources: z.array(z.object({ url: z.url(), date: isoDate })).min(1),
+          sources: z.array(z.object({ url: z.url(), date: isoDate })).min(1).optional(),
     }),
 });
 
