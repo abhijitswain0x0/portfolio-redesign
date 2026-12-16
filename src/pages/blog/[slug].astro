@@ -1,0 +1,135 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Nav from "../../components/Nav.astro";
+import { formatPostDate } from "../../lib/writing";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("writing");
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<"writing">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { date, title, sources } = post.data;
+---
+
+<BaseLayout title={`${title} | Abhijit Swain`}>
+  <Nav />
+  <main class="wrap post">
+    <a class="back" href="/#writing"><span aria-hidden="true">←</span> Writing</a>
+    <article>
+      <header class="post-heading">
+        <h1>{title}</h1>
+        <time datetime={date}>{formatPostDate(date)}</time>
+      </header>
+      <div class="prose"><Content /></div>
+      {sources && sources.length > 0 && (
+        <section class="sources" aria-labelledby="sources-label">
+          <h2 class="section-label" id="sources-label">Sources</h2>
+          <ul>
+            {sources.map((source) => (
+              <li>
+                <a href={source.url}>Originally posted on Reddit, <time datetime={source.date}>{formatPostDate(source.date)}</time> <span aria-hidden="true">↗</span></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .post {
+    padding-top: 24px;
+  }
+
+  .back,
+  .sources a {
+    display: inline-block;
+    padding-block: 7px;
+    color: var(--fg);
+    font-size: 13.5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .back span,
+  .sources span {
+    color: var(--accent-text);
+  }
+
+  .post-heading {
+    margin: 18px 0 22px;
+  }
+
+  .post-heading h1 {
+    font-family: var(--heading);
+    font-size: clamp(25px, 5.8vw, 32px);
+    font-weight: 400;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .post-heading time {
+    display: block;
+    margin-top: 8px;
+    color: var(--dim);
+    font-size: 13.5px;
+  }
+
+  .prose {
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin-bottom: 1em;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-inline-start: 1.35em;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.35em;
+  }
+
+  .prose :global(h2),
+  .prose :global(h3) {
+    margin: 1.4em 0 0.45em;
+    font: 400 20px/1.25 var(--heading);
+    text-decoration: underline var(--faint) 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .prose :global(h3) {
+    font-size: 17px;
+  }
+
+  .prose :global(a) {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+
+  .sources {
+    margin: 32px 0 0;
+  }
+
+  .sources .section-label {
+    margin-bottom: 3px;
+  }
+
+  .sources ul {
+    list-style: none;
+  }
+</style>
