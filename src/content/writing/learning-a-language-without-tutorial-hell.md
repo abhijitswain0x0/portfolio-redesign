@@ -1,9 +1,6 @@
 ---
 title: learning-a-language-without-tutorial-hell
-date: 2026-05-06
-sources:
-  - url: https://www.reddit.com/r/learnpython/comments/1t37obf/how_do_i_learn_python_as_a_highschooler_from/ok6976p/
-    date: 2026-05-06
+date: 2026-12-16
 ---
 If I were giving someone advice on learning a programming language from scratch, I'd tell them to pick a set number of tutorials and stop there. Use them to get the syntax down and understand things like loops, data structures etc. If you want to make something specific like building desktop apps or CRON jobs, you can just read a blog for watch a 5 minute tutorial and implant it yourself. But you don't need another whole course every time you hit something you don't know, instead it will be better if you learn to read docs. 
 
